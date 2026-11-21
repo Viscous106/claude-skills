@@ -1,0 +1,13 @@
+name: General
+tag: general
+headline: Software Engineer · Open Source Contributor · Co-founder, Mergit
+summary: >-
+  CS student (Scaler School of Technology, IIT Madras) who ships real systems. Co-founder of Mergit,
+  a trust and settlement layer for AI-agent work: 2nd place at ETHGlobal Mumbai, invite-only with
+  ~50 users. Six merged PRs to CNCF and open-source infrastructure (KCL, Karmada, OpenWISP) in Rust,
+  Go and Python, taken through maintainer review.
+sections: [summary, experience, oss, projects, leadership, skills, education]
+include:
+  projects: [nodelive, omnibox, orkflow]
+skills_order: [lang, web, web3, infra, data]
+phone: true
