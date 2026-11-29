@@ -126,8 +126,8 @@ yt = [
          clip(gx(TR, 10027), 0.0, 17.3),
          clip(TR + "VID-20261108-WA0147.mp4", 24.5, 51.0),
          clip(gx(SH, 10040), 0.5, 20.4, titles=[pop("Bus mein shayari session", 0.2, 2.6, 0.18), label("Soham", 3.0, 6.0)]),
-         # Div recites the first poem (voice only: 038 is the window view with her own sound); all poems by Yash
-         clip(gx(SH, 10038), 0.4, 20.4, titles=[pop("Ab Div ki baari", 0.2, 2.6, 0.22), label("Div", 0.4, 3.4)]),
+         # Yash recites the first poem himself (voice only: 038 is the window view with his sound); all poems by Yash
+         clip(gx(SH, 10038), 0.4, 20.4),
          clip(gx(SH, 10038), 20.4, 34.3, titles=[pop("FRIEND-ZONED!", 1.0, 4.0, 0.22)]),
          clip(gx(SH, 10042), 0.1, 47.3, titles=[pop("Shayari, part 2", 0.3, 2.8, 0.18), label("Yash", 0.4, 3.4),
                                                 {"text": "Shayaris written by Yash", "sub": "SLEEPER BUS SHAYARI",
@@ -433,6 +433,74 @@ reel_guesthouse = [
     ]},
 ]
 
+# Nov 12: the user wanted fewer Reels. Travel + hotel and ETHGlobal + Jio are merged into one Reel each
+# (each under 3 minutes), built from the best of the four Reels above.
+reel_travel_hotel = [
+    {"name": "talk", "music": [{"track": "Life of Riley", "vol": 0.16, "fade": 1.0}], "segments": [
+        clip(GE + "b0925541a84ad47f742431fcb83a402bdbe49f5c9aed5514350f53bdbdd6d869.mp4", 0.0, 3.0, vol=0, **C,
+             titles=[pop("Bengaluru → Mumbai", 0.2, 2.9, 0.18)]),
+        clip(TR + "GX010075.MP4", 0.0, 15.0, **B(1.4, 0.2), titles=[label("Yash", 9.0, 12.9)]),
+        clip(TR + "GX010090.MP4", 0.8, 17.1, **B(1.15, 0.5)),
+        clip(TR + "GX010085.MP4", 0.0, 1.9, **B(1.3, 0.4), titles=[pop("Chidiya ne beat kar di!", 0.3, 3.3, 0.30)]),
+        photo(GFX + "bird_hold.jpg", 1.5, fit="blur", zoom=1.3, focus=0.4),
+        clip(TR + "GX010090.MP4", 17.1, 24.0, **B(1.15, 0.5), titles=[pop("Shubh sanket?!", 0.6, 3.9, 0.30)]),
+        clip(TR + "GX010093.MP4", 9.0, 30.5, **B(1.3, 0.45), titles=[label("Soham", 0.0, 4.0), label("Abhinav", 14.4, 18.6)]),
+        clip(TR + "GX010093.MP4", 33.5, 39.2, **B(1.3, 0.5), titles=[label("Divija & Div", 0.2, 5.0)]),
+    ]},
+    {"name": "ride", "music": [{"track": "Hyperfun", "vol": 0.40, "fade": 1.0}], "segments": [
+        clip(TR + "VID-20261108-WA0147.mp4", 46.0, 50.5, vol=0.4, focus=0.45, **C,
+             titles=[pop("Overnight sleeper bus", 0.1, 3.4, 0.30)]),
+        clip(gx(TR, 10048), 10.0, 16.0, vol=0.3, **B(1.2, 0.5)),  # Div's plush selfie (0-9 has a hand over the lens)
+        clip(gx(TR, 10017), 6.8, 12.0, vol=0, **C, titles=[pop("Mumbai–Pune Expressway", 0.2, 3.0, 0.30)]),
+        clip(gx(TR, 10020), 40.0, 49.0, speed=1.5, focus=0.5, **C),
+        clip(TR + "VID-20261104-WA0054.mp4", 0.0, 3.4, vol=0, focus=0.5, **C, titles=[pop("Mumbai!", 0.2, 3.2, 0.30)]),
+    ]},
+    {"name": "hotel", "music": [{"track": "Funkorama", "vol": 0.12, "fade": 1.0}], "segments": [
+        clip(GH + "GG010004_enhanced.mp4", 0.0, 2.8, vol=0.2, focus=0.5, **C,
+             titles=[pop("Hamara Mumbai ghar", 0.1, 2.8, 0.18)]),
+        clip(GH + "VID-20261108-WA0098.mp4", 2.0, 8.3, focus=0.5, **C),
+        clip(GH + "VID-20261108-WA0098.mp4", 29.5, 35.5, focus=0.5, **C),
+        clip(gx(GH, 10142), 0.6, 12.2, **C),
+        clip(gx(GH, 10123), 0.0, 9.5, rotate=90, mute=[[7.52, 8.3]], focus=0.4, **C,
+             titles=[pop("Hackathon mode: ON", 0.2, 3.0, 0.30)]),
+        clip(GH + "VID-20261108-WA0148.mp4", 6.0, 16.6, **B(1.2, 0.5), titles=[pop("1 AM: celebration waffles", 0.2, 4.0, 0.30)]),
+        clip(GH + "VID-20261108-WA0148.mp4", 22.0, 31.4, **B(1.2, 0.5)),
+        clip(GH + "VID-20261108-WA0148.mp4", 40.3, 44.0, **B(1.2, 0.5)),
+        clip(GH + "VID-20261108-WA0148.mp4", 46.5, 50.2, **B(1.2, 0.5)),
+        clip(gx(GH, 10273), 110.5, 123.4, fade_out=0.4, **B(1.3, 0.3),
+             titles=[{**end_card("Mumbai Trip", "THE JOURNEY · OUR HOTEL"), "start": 8.0, "end": 12.9}]),
+    ]},
+]
+
+reel_eth_jio = [
+    {"name": "eth", "music": [{"track": "Pamgaea", "vol": 0.14, "fade": 1.0}], "segments": [
+        photo(EG + "GOPR0172_enhanced.png", 3.0, fit="blur", zoom=1.25, focus=0.5,
+              titles=[pop("5 dost. 1 hackathon.", 0.1, 3.0, 0.18)]),
+        clip(gx(EG, 10178), 0.0, 5.7, vol=0.3, cap=False, **C, titles=[pop("Devcon badge banao!", 0.3, 3.0, 0.30)]),
+        clip(gx(EG, 10193), 0.5, 6.5, vol=0.3, focus=0.4, cap=False, **C, titles=[pop("Hacking shuru!", 0.5, 3.0, 0.30)]),
+        clip(gx(EG, 10204), 0.5, 12.0, focus=0.5, **C, titles=[pop("Raat ke 3 baje...", 0.2, 2.6, 0.30)]),
+        clip(gx(EG, 10204), 12.0, 28.0, **B(1.2, 0.55)),
+        clip(gx(EG, 10204), 54.0, 66.5, focus=0.5, **C),
+        clip(gx(EG, 10223), 0.0, 8.5, **B(1.2, 0.6)),
+        clip(gx(EG, 10223), 15.3, 17.9, **B(1.2, 0.6)),
+        clip(gx(EG, 10234), 1.8, 13.5, rotate=-90, **C, titles=[pop("Soham.exe has stopped", 0.3, 3.5, 0.30)]),
+        clip(EG + "VID-20261108-WA0012.mp4", 0.0, 8.0, vol=0.4, cap=False, **B(1.1, 0.5),
+             titles=[pop("Judging!", 0.2, 2.8, 0.30)]),
+        photo(EG + "WhatsApp Image 2026-11-09 at 9.38.17 PM.jpeg", 3.0, fit="blur",
+              titles=[pop("Hackathon: DONE!", 0.3, 2.8, 0.30)]),
+    ]},
+    {"name": "jio", "music": [{"track": "Wholesome", "vol": 0.16, "fade": 1.0}], "segments": [
+        clip(JI + "VID_20261105_223559.mp4", 24.0, 28.0, vol=0, focus=0.5, **C,
+             titles=[pop("Jio World Centre, Mumbai", 0.2, 3.8, 0.30)]),
+        clip(JI + "VID-20261107-WA0001.mp4", 0.0, 16.0, focus=0.5, **C),
+        clip(JI + "VID-20261107-WA0001.mp4", 50.5, 55.2, **B(1.2, 0.5)),
+        clip(JI + "VID-20261107-WA0002.mp4", 0.0, 24.5, **B(1.4, 0.5), titles=[label("Soham", 0.2, 3.8)]),
+        clip(JI + "VID-20261107-WA0002.mp4", 67.0, 89.1, **B(1.4, 0.5)),
+        photo(GFX + "win_card_9x16.jpg", 4.5, focus=0.5,
+              titles=[{**end_card("ETHGlobal & Devcon", "JIO WORLD CENTRE · 2ND PLACE"), "start": 0.4, "end": 4.5}]),
+    ]},
+]
+
 reel_marine = [
     {"name": "reel", "music": [{"track": "Dreamer", "vol": 0.14, "fade": 1.0}], "segments": [
         clip(MD + "VID-20261108-WA0141.mp4", 0.0, 20.0, focus=0.5, **C,
@@ -456,13 +524,12 @@ reel_marine = [
 ]
 
 reel_shayari = [
-    # all poems written by Yash: Soham fumbles the first one, Div recites it (voice only: 038 is the window
-    # view with her own sound), then Yash reads the second from his diary
+    # all poems written by Yash: Soham fumbles the first one, Yash recites it (voice only: 038 is the window
+    # view with his sound, no name tag), then reads the second from his diary
     {"name": "reel", "music": [{"track": "Meditation Impromptu 01", "vol": 0.10, "fade": 1.5}], "segments": [
         clip(gx(SH, 10040), 0.5, 20.4, **B(1.3, 0.5),
              titles=[pop("Sleeper bus shayari", 0.2, 2.8, 0.18), label("Soham", 3.0, 6.0)]),
-        clip(gx(SH, 10038), 0.4, 20.4, focus=0.5, **C,
-             titles=[pop("Ab Div ki baari", 0.2, 2.6, 0.30), label("Div", 0.4, 3.4)]),
+        clip(gx(SH, 10038), 0.4, 20.4, focus=0.5, **C),
         clip(gx(SH, 10038), 20.4, 34.3, focus=0.5, **C, titles=[pop("FRIEND-ZONED!", 1.0, 4.0, 0.30)]),
         clip(gx(SH, 10042), 0.1, 42.0, focus=0.5, **C,
              titles=[pop("Shayari, part 2", 0.3, 2.8, 0.30), label("Yash", 0.4, 3.4)]),
@@ -473,7 +540,7 @@ reel_shayari = [
 
 if __name__ == "__main__":
     assemble("trip_youtube", 1920, 1080, yt)
-    for name, chapters in [("reel_travel", reel_travel), ("reel_juhu", reel_juhu), ("reel_ethglobal", reel_eth),
-                           ("reel_jio", reel_jio), ("reel_guesthouse", reel_guesthouse),
-                           ("reel_marinedrive", reel_marine), ("reel_shayari", reel_shayari)]:
+    for name, chapters in [("reel_travel_hotel", reel_travel_hotel), ("reel_juhu", reel_juhu),
+                           ("reel_ethglobal_jio", reel_eth_jio), ("reel_marinedrive", reel_marine),
+                           ("reel_shayari", reel_shayari)]:
         assemble(name, 1080, 1920, chapters)

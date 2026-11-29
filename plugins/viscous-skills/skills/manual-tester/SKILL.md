@@ -59,6 +59,23 @@ Run headed with `slowMo` ~100 ms so the user can watch. Reuse one Chrome profile
 a login done once by hand survives relaunches. `playwright-cli` is an optional extra (annotate-on-page feedback, video
 chapters) and may not be installed: check `which playwright-cli` and fall back to `playwright-core` scripts.
 
+### Gotchas seen in real runs
+
+- **`page.screenshot()` can hang for 30 s** in a *fresh* throwaway Chrome on the unseen workspace (the log stops after
+  "fonts loaded"); the long-lived Chrome never did it. Cause not found; passing Chrome's occlusion/backgrounding flags did
+  **not** fix it. Make screenshots non-blocking and keep going: `page.screenshot({ path, animations: "disabled", timeout:
+  8000 })` inside try/catch, and record the failures. Never let a screenshot abort the session that collects findings.
+- **`ctx.newPage()` over CDP opens a background tab** (rendering is paused there). Use `ctx.pages()[0]` and
+  `bringToFront()` (this only focuses a tab inside the test Chrome, not the user's window).
+- **Browser validation bubbles are invisible to DOM scans.** For `type=email`/`required` fields check
+  `input.checkValidity()`, `validationMessage` and that no request was sent, instead of searching for error elements.
+- **UI labels change with state** ("Sign in with GitHub" becomes "Sign up with GitHub" in the Create-account tab, controls
+  can change role between releases). Match by role-agnostic text, and when "an element is missing" first check that the
+  page is in the state you think it is before logging a bug.
+- **Read a value only after the UI is done changing it** (a sign-out that clears storage after a 1.7 s animation looked
+  like "storage not cleared"). Wait for the UI to settle, then measure.
+- **The site can be redeployed under you.** Record the script bundle hash (`/assets/index-*.js`) in each session.
+
 ## How to run it: charters, not a flat checklist
 
 Work in short, named **sessions**, each with a charter: *Explore `<area>` with `<technique/data>` to discover `<risk>`*.
@@ -101,6 +118,22 @@ Whatever the charters, make sure these have been covered by the end, announcing 
     paid until you approve") gets tried and confirmed or logged as `content`.
 13. **Passive security** (see rule 7 and reference.md section 6): headers, cookie flags, what sits in localStorage,
     secrets in the bundle or errors, protected routes when signed out.
+
+## Clicking everything safely (hard-won rule 11)
+
+When sweeping "every button and link", **never pick controls by index/position**. Opening a menu, dialog or accordion
+inserts elements and shifts every later index, so a blind `nth(i)` click lands on something else: in a real run this
+clicked **Sign out** and then **Sign in with Google**, ending the session and leaving the site. Instead:
+
+1. List controls first (dry run: label, role, href) and decide the skip-list by reading it.
+2. Re-find each control **by role and accessible name** immediately before clicking, and skip by the *element's own*
+   name (sign out, delete, approve, pay, connect, redeem, submit, close/cancel plan, anything destructive or
+   state-changing).
+3. Treat menus as their own mini-test: open, list items, Escape. Never click an item inside a menu you did not mean to.
+4. After every click assert you are still on the same origin and still signed in (`/v0/auth/me` is 200); if not, stop
+   the sweep and report, do not keep clicking.
+5. Compare toast text before vs after the click (toasts linger ~3 s and will otherwise be attributed to the next
+   control), and record theme toggles by checking `data-theme`, not "visible effect".
 
 Take a screenshot of every page and of every failure. Read the screenshots; do not assume a 200 means it looks right.
 

@@ -95,7 +95,7 @@ CAP = {
         [8.7, 13.4, "Aur main itni lucky hoon ki baaki sabne shoes pehne hai"],
         [13.42, 18.3, "I'm the only one who can enjoy the beach!"],
         [18.42, 20.3, "Aap sabhi ko kaisa lag raha hai?"],
-        [20.36, 21.4, "Very good!"],
+        [20.36, 21.4, "Bahut kharab!"],  # Abhinav: he means he is jealous of her barefoot beach walk
     ],
     gx(JU, 10085): [[0.56, 2.2, "Enjoy your chhoti kulfi, you know?"], [5.27, 5.9, "Enjoy!"]],
     gx(JU, 10115): [
@@ -249,7 +249,7 @@ CAP = {
 # ---- full-scene pass (Nov 10): lines for the parts of clips that the first cut trimmed away.
 # Words from large-v3 / turbo in Hindi mode, meaning checked against the English pass; unclear lines left out.
 EXTRA = {
-    # Div reciting the first poem (voice only, window view); words from large-v3 Hindi, last word unclear
+    # Yash reciting the first poem (voice only, window view); words from large-v3 Hindi, last word unclear
     gx(SH, 10038): [
         [0.43, 5.97, "Dua bhi tumhare liye, aur tumse hi ye gila"],
         [5.97, 13.59, "Agar tum tumhare, aur hum bhi tumhare — to phir humein kya mila?"],

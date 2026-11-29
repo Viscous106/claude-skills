@@ -65,6 +65,7 @@ EN = {
         "Most interesting part — our beach plan happened by accident",
     "Aur main itni lucky hoon ki baaki sabne shoes pehne hai": "And I'm so lucky that everyone else is wearing shoes",
     "Aap sabhi ko kaisa lag raha hai?": "How's everyone feeling?",
+    "Bahut kharab!": "Very jealous!",
     "Enjoy your chhoti kulfi, you know?": "Enjoy your little kulfi, you know?",
     "Ye hai Juhu beach experience...": "This is the Juhu Beach experience...",
     "Juhu beach experience...": "Juhu Beach experience...",
@@ -124,6 +125,7 @@ EN = {
 
 # on-screen pops, labels and title cards (Nov 11: English too); names and English titles are not listed
 TITLE_EN = {
+    "5 dost. 1 hackathon.": "5 friends. 1 hackathon.",
     "...tabhi Divija ka phone aaya": "...then Divija got a call",
     "4 din pehle...": "4 days earlier...",
     "Ab Div ki baari": "Div's turn",
