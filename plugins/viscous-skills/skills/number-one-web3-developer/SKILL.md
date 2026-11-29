@@ -35,6 +35,17 @@ from prizes. Open source mandatory. Edits allowed until the deadline, then locke
 So the order of importance for us: **(1) eligible and complete, (2) it works live when a stranger tries it,
 (3) a clear 2-minute story, (4) clean repo, (5) depth.** Depth alone does not win; being easy to verify does.
 
+
+## Proven pattern: how the ETHGlobal Mumbai 2nd place (Arkiv track) was won
+Evidence: `journal.md`, entry 2026-11-05..07. For any sponsor/partner track, ship these alongside the code:
+1. A short doc per prize rubric question, answered as the sponsor would grade it (why this tech and not a database,
+   what stays off-chain and why, who uses it, will it ship after the event).
+2. An explicit **old vs new** boundary for existing projects (commit hash) and an AI-use disclosure.
+3. One runnable query or command that proves the integration live, plus an explorer link.
+4. Friction feedback for the sponsor, verified by running it, with reproduction steps.
+5. A design doc with locked vs open decisions written before the code, and honest limits.
+Compare this with Dev3pack (Solana): we shipped strong code and a demo but no per-track write-up, which is the gap.
+
 ## Playbook by phase
 
 ### Before building (first hour)

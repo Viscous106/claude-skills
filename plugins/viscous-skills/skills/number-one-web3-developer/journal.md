@@ -12,6 +12,53 @@ Template:
 - **Next time:**
 ```
 
+## 2026-11-05..07 ETHGlobal Mumbai, project Mergit (existing project, Continuity Track): Arkiv + ENS
+- **What we built / did:** Mergit is a trust and settlement layer for autonomous agent work (Rust runtime and control
+  plane, Foundry contracts on Base Sepolia, a web app; GPL-3.0, repo mergit-io/mergit). It existed before the event, so
+  the entry was in ETHGlobal's *Continuity Track*: new integrations on an existing project, judged on what is new.
+  - **Arkiv ("Build on Arkiv (existing projects)"):** every exploring routing decision (already stored in Postgres) is
+    mirrored as a public entity on Arkiv's Rabdi testnet and read back through `GET /v0/plans/{uuid}/arkiv-suggestions`
+    and a "View on Arkiv" button. Writes go through a small Node sidecar using the official JS SDK; Postgres stays the
+    source of truth; the mirror is best-effort so an Arkiv outage cannot break a request.
+  - **ENS ("Best Integration of ENSv2 into an Existing Project", $3,000: $2,000 first, $1,000 second):** agents get
+    names under `mergit.eth` on Ethereum mainnet; money and receipts stay on Base Sepolia. Two-way trust: the name's
+    ENSIP-25 `agent-registration[...]` record points to the agent and the agent's registration file points back; the
+    page shows no tick unless both agree. Records for reputation mirror, operator and a final-ledger hash. Every name,
+    record and owner is read from mainnet at runtime (no hard-coded values). Fork tests against real mainnet and Base
+    Sepolia state.
+- **Result / Outcome:** **2nd place in the Arkiv track** (reported by the user; the team's journal site says "Shipped,
+  and placed second at ETHGlobal"). *To confirm and record:* prize amount, and the ENS track result (not stated in
+  the repo).
+- **Numbers:** ENS: 2 new registered agents, mainnet steps written as a dry-run-by-default runbook; Arkiv: 5 write-up
+  files (`schema`, `why-arkiv`, `how-you-use-arkiv`, `reach`, `friction`), one query anyone can run against the public
+  RPC, one entity link on the explorer, one service wallet address published.
+- **What worked (the winning pattern, from a real placement):**
+  1. **Answer the track's own questions in writing.** The Arkiv write-ups mirror the prize rubric: "If this sat in
+     Postgres, what would we lose?" (answer: provability to someone outside Mergit, since an append-only table is
+     only trusted if you trust the operator), "what did we keep off Arkiv and why", "who uses this and will it ship
+     after the event?" (yes: the mirror is best-effort and stays on).
+  2. **Draw the line between old and new.** The README states the exact commit (`804f5f5`) that is the pre-existing
+     system and says everything after it is the event's work. Judges of a Continuity track need that.
+  3. **Make it checkable in one command.** A runnable `arkiv_query` with the real plan id and owner address, a public
+     explorer link to one entity, `npm run gate` reading live mainnet state, fork tests behind an env var.
+  4. **Write real friction feedback, verified live.** The Arkiv Python SDK targets a different, incompatible network
+     (different write address, rejects `includeData`); the node returns no payload/content-type field; query literals
+     need `str('...')` and unquoted `addr(0x..)`. Each point lists how to reproduce it. An earlier version had made
+     claims from reading source and was corrected after live testing: only claim what you ran.
+  5. **State limits and status plainly** ("mainnet one-shot not run yet at this commit", draft ENSIPs, manual agent
+     creation in v0, CSP report-only). **AI disclosure** written into the README.
+  6. A **design doc first** (HLD with Locked / Open decisions, prize rules and what judges check, risks) before code.
+- **What failed / rough edges:** a stash conflict left `<<<<<<< Updated upstream` markers inside the mergit README's
+  Arkiv section (found 29 Nov, not yet fixed when this entry was written); Alchemy's free tier only allows a
+  10-block log range while Base Sepolia makes 5 blocks a second (switched the gateway to PublicNode, `LOG_RANGE`
+  configurable); ENS roles scope to a whole resolver, so operators get no ENS role and Mergit's key writes after
+  checking ownership on Base.
+- **Decisions (and cost if wrong):** keep Postgres as the source of truth with Arkiv/ENS as public mirrors (less
+  decentralised, safer for money paths); testnet only; ENS mainnet writes gated behind explicit `--execute`.
+- **Next time:** keep this exact documentation habit for every prize track (rubric Q&A file, old-vs-new boundary,
+  one-command verification, verified friction notes, limits, AI disclosure); it is the clearest difference between
+  this placement and a build that only shows features.
+
 ## 2026-11-27..29 Dev3pack Global Hackathon (Solana), project fundsCircle
 - **What we built:** an on-chain rotating savings circle (chit fund / ajo / tanda). Anchor program with 6 instructions
   and 42 LiteSVM tests; Next.js 16 app (create, join, pay, pay out, claim, test-token and SOL faucet); devnet program

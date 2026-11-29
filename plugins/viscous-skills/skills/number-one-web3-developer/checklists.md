@@ -34,3 +34,10 @@
 ## Live-site verification script (reuse)
 Fresh wallet (stand-in) connects -> told it lacks SOL -> one click gets tokens and SOL -> primary action works.
 Reference implementation: fundscircle `scripts/check-onboarding.ts`, `scripts/e2e-ui.ts`, `scripts/wallet-mock.ts`.
+
+## Sponsor / partner track submission (from the ETHGlobal win)
+- [ ] Re-read the track page; list its rubric questions and answer each in `docs/<track>/*.md`.
+- [ ] README section: what is new at this event vs pre-existing (commit hash), what is mirrored vs source of truth.
+- [ ] One command or query a judge can run in under a minute; public explorer link; published service-wallet address.
+- [ ] Friction notes (verified live, with reproduction), limits, current status line, AI-assistance disclosure.
+- [ ] Mainnet-touching steps behind an explicit flag; fork tests gated by env vars; no hard-coded displayed values.
