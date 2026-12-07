@@ -33,8 +33,18 @@ Helpers on `h`: `open, go(hash), click, type, fill, select, nav(sidebarLabel), r
 role(label,color), scroll, hold(sec), docOff, page, env, base`. `click/type` glide a visible cursor with a click ripple first.
 Rules that avoid retakes:
 - **Use a clean, isolated stack** (temp DB, own ports) seeded with realistic data; never record on the user's dev data.
-- **Narration is first person, plain, 120-150 wpm, ~25-40 words per scene.** Describe what the viewer sees and *why*, do
+- **Narration is first person, plain, ~25-40 words per scene.** Describe what the viewer sees and *why*, do
   not read button labels aloud. Only claim things that are true and shown. Numbers shown on screen must be measured live.
+- **Pace target (`wpm` in the config): 2.25 words/second = 135 wpm.** Clear, comfortable narration is 2.0-2.5 words/s
+  (120-150 wpm); documentary/tutorial speech is ~2.3; above 2.7 it sounds rushed, below 1.8 it drags. Every scene is made
+  `words / wps + padding` long, and the read-along highlight uses the same number, so a human who follows the yellow word
+  is automatically at the right speed. **Ask the user their comfortable pace** - many people reading a script off a screen
+  while a video plays cannot keep 2.25 wps. Use ~1.5-2.0 wps for a nervous first-time speaker or a non-native language, and
+  **1.0 wps (60 wpm)** if they ask for slow, word-by-word reading. The pace is baked into the scene lengths, so changing
+  it means re-recording. Long numbers/IDs and technical terms take longer than their word count: keep them rare.
+- **Length budget = words / wps + ~1.2 s per scene** (a scene is never shorter than its UI actions). With a 10-minute cap:
+  at 2.25 wps you can say ~1,200 words, at 1.5 wps ~800, at **1.0 wps only ~480**. Write the script for the pace, not the
+  other way round: cut words, never cut the key points or fast-forward the speaker.
 - **Show the real thing for backend features**: put real command/file output on a `card()` (outbox files, `redis-cli` keys
   and measured timings, the test summary, a code snippet read from the real source file).
 - Log in via the UI for each role switch (it shows the role handover); `h.role("ADMIN")` shows a corner label.
@@ -73,9 +83,14 @@ the cap. A scene failure writes `out/FAILED-<id>.png`; fix the selector and re-r
 ## 5. Hand over
 - **Mode A (one-button flow):** serve the output folder and open the read-along page, because browsers only allow the
   microphone on `http://localhost`, not `file://`:
-  `python3 -m http.server 8765 --directory <outDir>`  ->  http://localhost:8765/read-along.html
-  The page has **Record my voice**: 3-2-1 countdown, then the video and the microphone start together, the script
-  highlights the line to read, it stops at the end and downloads `voice.webm` (tested with Chrome's fake microphone).
+  `node <skill>/scripts/serve.mjs <outDir> 8765`  ->  http://localhost:8765/read-along.html
+  (**not** `python3 -m http.server`: it has no byte-range support, so the browser cannot seek in the video and clicking a
+  word or scrubbing breaks; `serve.mjs` binds 127.0.0.1 only).
+  The page has **Record my voice**: 3-2-1 countdown, then the video and the microphone start together. The script is a
+  **word-by-word teleprompter**: the current word is yellow, spoken words dim, and the highlight moves at the target pace
+  (word time weighted by length, with extra pause after commas/full stops), so the speaker just keeps up with the yellow
+  word. Clicking a word seeks to it. It stops at the end and downloads `voice.webm` (tested with Chrome's fake microphone).
+  Changed the narration text or pace only? `node finish.mjs <outDir> --page-only` rebuilds script + page without re-encoding.
   Put `voice.webm` in `<outDir>` and run `node finish.mjs <outDir> --mux voice.webm` -> `final.mp4` (picture copied,
   voice high-passed, loudness-normalised, padded with silence so it never cuts the video). Re-record as often as needed;
   the picture never changes. Any other recorder works too: mux with
