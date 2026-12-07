@@ -11,7 +11,8 @@ The goal is two things: exercise the product the way a user would, and leave beh
 ## Rules
 
 1. **Isolation.** All test browsers open on **Hyprland workspace 5**, silently. Never switch the user's workspace, never
-   move, focus or close windows you did not create. Use a dedicated Chrome profile, never the user's real one.
+   move, focus or close windows you did not create. **Ask which Chrome profile to use** (Setup step 1) and use exactly
+   the one the user names. Real profiles are only ever opened as a copy, never in place.
 2. **Track as you go.** Update the tracker the moment something fails, not at the end. Every issue needs the debug
    detail and a reason (see Tracker).
 3. **Ask for help at human-only steps**, using `AskUserQuestion` or a plain message: logins, OAuth consent, email or SMS
@@ -32,10 +33,39 @@ The goal is two things: exercise the product the way a user would, and leave beh
 
 ## Setup
 
-### 1. Launch Chrome on workspace 5
+### 1. Ask which profile, then launch Chrome on workspace 5
 
-Use `scripts/launch-chrome.sh <start-url>`. It starts a visible Chrome with a throwaway profile and a CDP port on
-workspace 5 and prints the CDP URL. Details it relies on (all verified on this machine):
+**Always ask the user which Chrome profile to open before launching**, unless they already named one in the request.
+Get the real list with `scripts/launch-chrome.sh --list` (sandbox is fine for this; it only reads
+`~/.config/google-chrome/Local State`) and ask with `AskUserQuestion`. Show the same name the Chrome profile picker
+shows, plus the email, because two profiles can share a name (e.g. two "YASH VIRULKAR"). Always include a
+"Throwaway (clean, signed out)" option. `AskUserQuestion` takes at most 4 options, so if there are more profiles, put the
+likeliest ones first and let "Other" take the rest. As of 2026-12-07 the profiles are:
+
+| dir | picker shows | email |
+|---|---|---|
+| Default | YASH VIRULKAR (label "YASH") | virulkaryashed@gmail.com |
+| Profile 1 | Yash Virulkar (sst.scaler.com) | yash.25bcs10613@sst.scaler.com |
+| Profile 5 | YASH VIRULKAR (ds.study.iitm.ac.in) | 24f3003335@ds.study.iitm.ac.in |
+| Profile 6 | Kartik Gupta (sst.scaler.com) | kartik.25bcs10035@sst.scaler.com |
+| Profile 7 | OPEN SOURCE (sst.scaler.com) | os_club@sst.scaler.com |
+
+Re-run `--list` rather than trusting this table; profiles get added. If the user's answer matches more than one profile
+the script prints the candidates and exits 3: ask again with those, never guess.
+
+Then run `scripts/launch-chrome.sh <start-url> --profile "<answer>"` (omit `--profile` for the throwaway one). It starts
+a visible Chrome with a CDP port on workspace 5 and prints the CDP URL. `--port N` picks the port and `--refresh`
+re-copies the profile from the real one. Details it relies on (all verified on this machine):
+
+- **A real profile is opened as a copy.** Chrome 136+ ignores `--remote-debugging-port` on its default data dir
+  (`~/.config/google-chrome`), so Playwright cannot attach to the real profile in place. The script copies the chosen
+  profile (cookies, logins, extensions; caches skipped) to `~/.cache/manual-tester/chrome/<dir>/` and launches that with
+  `--profile-directory=<dir> --disable-sync`. Tell the user this once: the test browser is signed in as them but it is a
+  snapshot, so logins done inside it do not reach their real Chrome, and a session that expired since the copy needs a
+  login by hand or `--refresh`. The real profile is only read. Sync is off so test activity never reaches the account.
+- The copy is reused on later runs (a manual login survives); a stale or logged-out copy is fixed with `--refresh`.
+- Work as that profile's account carefully: it is the user's real identity (their college, club or Google account). Rule 7
+  and the "clicking everything safely" rules matter more here: no purchases, no posting, no deleting, no sending.
 
 - Hyprland here uses the **Lua dispatcher**; the old `[workspace 5 silent]` rule syntax is rejected. The working form is
   `hyprctl dispatch 'hl.dsp.exec_cmd("<cmd>", { workspace = "5 silent" })'`.
@@ -55,8 +85,8 @@ Use `playwright-core` from the project's `node_modules` (find with `find . -name
 attach with `chromium.connectOverCDP("http://localhost:<port>")`. Reusing one browser across scripts is what lets the
 user log in once by hand and have you continue in the same session. Scripts live in the scratchpad, not the project.
 
-Run headed with `slowMo` ~100 ms so the user can watch. Reuse one Chrome profile (a dedicated dir, never the user's) so
-a login done once by hand survives relaunches. `playwright-cli` is an optional extra (annotate-on-page feedback, video
+Run headed with `slowMo` ~100 ms so the user can watch. Reuse one profile copy (the script keeps it under
+`~/.cache/manual-tester/chrome/`) so a login done once by hand survives relaunches. `playwright-cli` is an optional extra (annotate-on-page feedback, video
 chapters) and may not be installed: check `which playwright-cli` and fall back to `playwright-core` scripts.
 
 ### Gotchas seen in real runs
