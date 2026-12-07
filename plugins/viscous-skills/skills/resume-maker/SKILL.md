@@ -100,6 +100,33 @@ Bring every public surface in line with the General/Public resume:
 
 Run the banned-text grep on each, and run the portfolio's own tests and build.
 
+## 6. Applying to a specific job: one resume per application
+
+The user wants a **separate resume for every job or internship** they apply to. Never reuse a general PDF.
+
+1. **Read the real posting.** Use the company's own page, rendered in a browser if it is a JS app, not an aggregator summary. Note the exact words they screen for, the skills tags and the nice-to-haves. Aggregators get location and pay wrong.
+2. **Screen like a recruiter before writing.**
+   - Score the current resume only against the posting's own criteria, with quoted evidence for each.
+   - Mark a criterion "can't assess" when the resume is silent rather than when the skill is missing.
+   - Name the doubts a screener would have, e.g. commitment for a co-founder who is also a student, or the wrong emphasis.
+   - Tools: the `anthropics/knowledge-work-plugins` hiring-screener method, plus a job-board fit tool if one exists (Carrerlift's "How well do you fit this role?" gives a score with gaps).
+3. **Verify every new keyword in the code.** "Structured outputs", "embeddings", "Docker" and the like go in only after grepping the user's repos and confirming they wrote it (`git log --format=%an -- <file>`, or the PR author on GitHub). New facts go into `data.yaml` first, with `tags: []`, and variants pick them by id.
+4. **Write `src/variants/<company>.yaml`:**
+   - `right: []` (one column, so ATS parsers read top to bottom)
+   - a headline and summary in the posting's vocabulary
+   - the strongest matching evidence first
+   - only numbers that exist in `data.yaml`; `check.sh` fails on any other number
+5. **Build, check, measure.**
+   - Run `./build.sh <company> && ./check.sh`.
+   - Bottom whitespace must be at most ~15%, page margin included. Measure it with `pdftoppm -gray` and scan the PGM; Pillow may be missing.
+   - If there's too much space, add *relevant true* bullets, not filler.
+6. **Never fake a gap closed.** If the fit tool flags missing experience (e.g. "ranking systems"), tell the user. Only a real project closes it, and the user decides whether to build one.
+7. **Fill the form, don't submit.**
+   - Fill every application up to the submit button.
+   - Collect all answers, emails and links in one review file. The user approves once, then submit them all.
+   - Email applications are drafted for the user to send.
+   - A resume link must go through the user's Drive, because the private PDF has the phone number.
+
 ## Rules
 
 - Never claim a title, deployment or number the user didn't give you or you didn't verify.
