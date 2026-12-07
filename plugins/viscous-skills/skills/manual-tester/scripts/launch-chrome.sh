@@ -59,13 +59,19 @@ export HYPRLAND_INSTANCE_SIGNATURE="${HYPRLAND_INSTANCE_SIGNATURE:-$(ls "$XDG_RU
 before="$(hyprctl activeworkspace -j | python3 -c 'import json,sys;print(json.load(sys.stdin)["id"])')"
 
 # Hyprland's Lua dispatcher: the old "[workspace 5 silent]" rule syntax is rejected.
-hyprctl dispatch "hl.dsp.exec_cmd(\"google-chrome --user-data-dir=\\\"$profile\\\" $profile_args --remote-debugging-port=$port --no-first-run --no-default-browser-check $url\", { workspace = \"$workspace silent\" })" >/dev/null
+# ai-tabs-extension keeps every tab in a tab group named "AI" so the user can see which tabs Claude is using. Chrome 152
+# ignores --load-extension, so it is loaded over CDP (below), which needs this flag.
+ext_args="--enable-unsafe-extension-debugging"
+
+hyprctl dispatch "hl.dsp.exec_cmd(\"google-chrome --user-data-dir=\\\"$profile\\\" $profile_args $ext_args --remote-debugging-port=$port --no-first-run --no-default-browser-check $url\", { workspace = \"$workspace silent\" })" >/dev/null
 
 for _ in $(seq 1 30); do
   curl -s "localhost:$port/json/version" >/dev/null && break
   sleep 1
 done
 curl -s "localhost:$port/json/version" >/dev/null || { echo "Chrome did not come up on :$port" >&2; exit 1; }
+
+node "$here/load-extension.mjs" "$port" "$here/ai-tabs-extension" || echo "WARNING: AI tab group not active (extension failed to load)" >&2
 
 after="$(hyprctl activeworkspace -j | python3 -c 'import json,sys;print(json.load(sys.stdin)["id"])')"
 [ "$before" = "$after" ] || echo "WARNING: active workspace changed ($before -> $after)" >&2

@@ -63,6 +63,12 @@ re-copies the profile from the real one. Details it relies on (all verified on t
   `--profile-directory=<dir> --disable-sync`. Tell the user this once: the test browser is signed in as them but it is a
   snapshot, so logins done inside it do not reach their real Chrome, and a session that expired since the copy needs a
   login by hand or `--refresh`. The real profile is only read. Sync is off so test activity never reaches the account.
+- **Every tab in the test Chrome sits in a tab group named "AI"** (purple), so the user can tell which tabs Claude is
+  using. Chrome only exposes tab groups to extensions, so `launch-chrome.sh` loads `scripts/ai-tabs-extension/` over CDP
+  (`load-extension.mjs`; Chrome 152 ignores `--load-extension`, `--enable-unsafe-extension-debugging` makes the CDP load
+  work). It groups the existing tab and every tab opened later, including `ctx.newPage()`. Never ungroup, rename or move
+  tabs out of it, and do not open tabs in the user's own Chrome. If the launcher prints "AI tab group not active", tell
+  the user.
 - The copy is reused on later runs (a manual login survives); a stale or logged-out copy is fixed with `--refresh`.
 - Work as that profile's account carefully: it is the user's real identity (their college, club or Google account). Rule 7
   and the "clicking everything safely" rules matter more here: no purchases, no posting, no deleting, no sending.
